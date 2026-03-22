@@ -1,0 +1,9 @@
+import re
+
+def extract_IOCs(content):
+    urls = re.findall(r'https?://[^\s]+', content)
+    ips = re.findall(r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}', content)
+    domains = re.findall(r'@([a-zA-z0-9._-]+\.[a-zA-z]{2,})', content)
+    hashes = re.findall(r'\b[a-fA-F0-9]{32}|[a-fA-F0-9]{34}|[a-fA-F0-9]{64}', content)
+
+    return urls, ips, domains, hashes
